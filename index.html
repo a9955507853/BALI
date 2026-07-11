@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>峇里島 4天3夜行程 App</title>
+  <style>
+    body { font-family: "Trebuchet MS", sans-serif; margin:0; padding:0; background:linear-gradient(to bottom,#fffbe6,#ffe0b2); }
+    header { background:linear-gradient(to right,#ff9800,#ff5722); color:#fff; padding:20px; text-align:center; font-size:22px; font-weight:bold; letter-spacing:2px; }
+    nav { position:fixed; bottom:0; width:100%; background:#00695c; display:flex; }
+    nav a { flex:1; padding:12px; text-align:center; color:#fff; text-decoration:none; font-size:15px; font-weight:bold; }
+    nav a:hover { background:#004d40; }
+    section { padding:20px; display:none; }
+    section.active { display:block; }
+    h2 { color:#d84315; font-family:"Comic Sans MS", cursive; }
+    .card { background:#fff; padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.15); border-left:6px solid #ff9800; }
+    .btn { display:inline-block; padding:6px 12px; margin-top:8px; background:#0288d1; color:#fff; border-radius:5px; text-decoration:none; font-size:13px; }
+    .btn:hover { background:#01579b; }
+    .note { font-size:12px; color:#666; margin-top:5px; font-style:italic; }
+    ul { list-style:none; padding:0; }
+    li { margin:8px 0; font-size:14px; }
+    input[type="checkbox"] { margin-right:8px; }
+  </style>
+</head>
+<body>
+
+<header>🌴 峇里島 4天3夜行程 🌺</header>
+
+<!-- 總覽 -->
+<section id="overview" class="active">
+  <h2>✈️ 航班資訊</h2>
+  <div class="card">去程：CI771｜2026/10/21｜TPE 09:55 → DPS 14:35</div>
+  <div class="card">回程：CI772｜2026/10/24｜DPS 15:55 → TPE 21:20</div>
+
+  <h2>🏡 住宿</h2>
+  <div class="card">Pandawa Villa Seminyak</div>
+
+  <h2>🗺 峇里島地圖</h2>
+  <div id="map" style="width:100%;height:400px;"></div>
+</section>
+
+<!-- 準備 -->
+<section id="packing">
+  <h2>🧳 行李清單</h2>
+  <ul id="packing-list">
+    <li><input type="checkbox"> 護照（效期至少 6 個月）</li>
+    <li><input type="checkbox"> 機票、住宿訂單</li>
+    <li><input type="checkbox"> 電子落地簽（e-VOA）</li>
+    <li><input type="checkbox"> 海關申報單</li>
+    <li><input type="checkbox"> 觀光稅繳費憑證</li>
+    <li><input type="checkbox"> 旅遊保險文件</li>
+    <li><input type="checkbox"> 印尼盾現金 / 信用卡</li>
+    <li><input type="checkbox"> 防曬乳、墨鏡、帽子</li>
+    <li><input type="checkbox"> 泳衣、沙灘鞋</li>
+    <li><input type="checkbox"> 輕便衣物、薄外套</li>
+    <li><input type="checkbox"> 行動電源、轉接插頭</li>
+    <li><input type="checkbox"> 防蚊液</li>
+    <li><input type="checkbox"> 個人藥品</li>
+    <li><input type="checkbox"> 手機、充電線</li>
+    <li><input type="checkbox"> 緊急聯絡資訊</li>
+  </ul>
+  <input type="text" id="new-item" placeholder="輸入新項目">
+  <button onclick="addItem()">➕ 新增</button>
+</section>
+
+<!-- 行程 -->
+<section id="schedule">
+  <h2>📍 行程</h2>
+  <div class="card">Day 1｜10/21 抵達 → Pandawa Villa
+    <div>18:30 Sisterfields <a class="btn" href="https://maps.google.com/?q=Sisterfields Seminyak">導航</a></div>
+    <div>19:30 Seminyak Village <a class="btn" href="https://maps.google.com/?q=Seminyak Village">導航</a></div>
+    <div>20:00 Seminyak Square <a class="btn" href="https://maps.google.com/?q=Seminyak Square">導航</a></div>
+    <div>21:30 Re Massage Studio <a class="btn" href="https://maps.google.com/?q=Re Massage Studio Seminyak">導航</a></div>
+    <div>晚餐：Babi Genyol Pak Buncit <a class="btn" href="https://maps.google.com/?q=Babi Genyol Pak Buncit">導航</a></div>
+  </div>
+  <div class="card">Day 2｜10/22
+    <div>巴杜爾火山日出吉普車 <a class="btn" href="https://maps.google.com/?q=Mount Batur">導航</a><div class="note">需線上預約套票</div></div>
+    <div>早餐：AKASA Kintamani <a class="btn" href="https://maps.google.com/?q=AKASA Kintamani">導航</a></div>
+    <div>下午：Cretya Ubud <a class="btn" href="https://maps.google.com/?q=Cretya Ubud">導航</a><div class="note">可線上預約座位</div></div>
+  </div>
+  <div class="card">Day 3｜10/23
+    <div>10:30 Tropical Temptation Beach Club <a class="btn" href="https://maps.google.com/?q=Tropical Temptation Beach Club">導航</a><div class="note">建議線上訂位</div></div>
+    <div>12:30～13:15 Melasti Beach <a class="btn" href="https://maps.google.com/?q=Melasti Beach Bali">導航</a></div>
+    <div>14:00～17:30 烏魯瓦圖廟 <a class="btn" href="https://maps.google.com/?q=Uluwatu Temple">導航</a><div class="note">可線上購票</div></div>
+    <div>17:30 Single Fin Bali <a class="btn" href="https://maps.google.com/?q=Single Fin Bali">導航</a><div class="note">建議線上訂位</div></div>
+  </div>
+  <div class="card">Day 4｜10/24
+    <div>09:00 The Jardin Cafe Seminyak <a class="btn" href="https://maps.google.com/?q=The Jardin Cafe Seminyak">導航</a></div>
+    <div>10:15 Essential Spa Seminyak <a class="btn" href="https://maps.google.com/?q=Essential Spa Seminyak">導航</a></div>
